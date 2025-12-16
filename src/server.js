@@ -42,6 +42,8 @@ const errorMiddleware = require("./middlewares/error.js");
 // EXPRESS APP
 // ======================
 const app = express();
+app.set("trust proxy", 1);
+
 
 // ======================
 // CORS (FIXED FOR DEPLOYMENT)
@@ -135,20 +137,7 @@ app.use("/api/feedback", feedbackRoutes);
 
 // ======================
 // HEALTH CHECK
-// ======================
-app.get("/", (req, res) => {
-  res.json({
-    success: true,
-    service: "restaurant-backend",
-  });
-});
-
-app.get("/health", (req, res) => {
-  res.status(200).json({
-    status: "ok",
-    uptime: process.uptime(),
-  });
-});
+ 
 
 // ======================
 // 404 HANDLER
@@ -185,3 +174,5 @@ process.on("uncaughtException", (err) => {
   console.error("Uncaught Exception:", err);
   process.exit(1);
 });
+app.set("trust proxy", 1);
+

@@ -2,7 +2,6 @@ const sendToken = (user, statusCode, message, res) => {
   const token = user.getJWTToken();
 
   const cookieExpireDays = Number(process.env.COOKIE_EXPIRE) || 7;
-  const isProd = process.env.NODE_ENV === "production";
 
   res
     .status(statusCode)
@@ -11,8 +10,9 @@ const sendToken = (user, statusCode, message, res) => {
         Date.now() + cookieExpireDays * 24 * 60 * 60 * 1000
       ),
       httpOnly: true,
-      secure: isProd,                 // ✅ true in production
-      sameSite: isProd ? "none" : "lax", // ✅ required for cross-site
+      secure: true,        // 🔥 ALWAYS true on Render
+      sameSite: "none",    // 🔥 REQUIRED for cross-origin
+      path: "/",           // 🔥 IMPORTANT
     })
     .json({
       success: true,
